@@ -1,0 +1,33 @@
+
+cart = []
+categories = set()
+prices = {}
+
+n = int(input("Enter number of items: "))
+
+for i in range(n):
+    item = input("Enter item name: ")
+    category = input("Enter category: ")
+    price = float(input("Enter price: "))
+
+    cart.append(item)
+    categories.add(category)
+    prices[item] = price
+
+remove_item = input("Enter item to remove (or press Enter to skip): ")
+
+if remove_item in cart:
+    cart.remove(remove_item)
+    del prices[remove_item]
+    print(remove_item, "removed from cart.")
+elif remove_item != "":
+    print("Item not found.")
+
+
+print("\nShopping Cart:", cart)
+print("Unique Categories:", categories)
+print("Item-Price Dictionary:", prices)
+
+# Calculate total bill
+total = sum(prices.values())
+print("Total Bill: ₹", total)
